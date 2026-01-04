@@ -8,8 +8,7 @@ class Product extends Model {
   public description!: string;
   public price!: number;
   public category!: ProductCategory;
-  public imageUrl!: string;
-  public stock!: number;
+    public stock!: number;
   public soldQuantity!: number;
   public averageRating!: number;
   public reviewCount!: number;
@@ -41,10 +40,6 @@ Product.init(
     category: {
       type: DataTypes.ENUM(...Object.values(ProductCategory)),
       allowNull: false,
-    },
-    imageUrl: {
-      type: DataTypes.STRING,
-      allowNull: true,
     },
     stock: {
       type: DataTypes.INTEGER,

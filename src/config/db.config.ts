@@ -6,21 +6,15 @@ dotenv.config();
 const isProduction = process.env.NODE_ENV === 'production';
 const logging = !isProduction ? console.log : false;
 
-const sequelize = isProduction
-  ? new Sequelize(
-      process.env.DB_NAME || 'tfoods_db',
-      process.env.DB_USER || 'root',
-      process.env.DB_PASSWORD || '',
-      {
-        host: process.env.DB_HOST || 'localhost',
-        dialect: 'mysql',
-        logging,
-      }
-    )
-  : new Sequelize({
-      dialect: 'sqlite',
-      storage: './database.sqlite',
-      logging,
-    });
+const sequelize = new Sequelize(process.env.DATABASE_URL || '', {
+  dialect: 'mysql',
+  logging,
+  dialectOptions: {
+    ssl: {
+      require: true,
+      rejectUnauthorized: false,
+    },
+  },
+});
 
 export default sequelize;

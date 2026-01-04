@@ -9,6 +9,7 @@ import Discount from './discount.model';
 import Carrier from './carrier.model';
 import Shipment from './shipment.model';
 import Tracking from './tracking.model';
+import ProductMedia from './productMedia.model';
 
 // Associations
 User.hasMany(Order, { foreignKey: 'userId' });
@@ -19,6 +20,9 @@ OrderItem.belongsTo(Order, { foreignKey: 'orderId' });
 
 Product.hasMany(OrderItem, { foreignKey: 'productId' });
 OrderItem.belongsTo(Product, { foreignKey: 'productId' });
+
+Product.hasMany(ProductMedia, { foreignKey: 'productId', as: 'media' });
+ProductMedia.belongsTo(Product, { foreignKey: 'productId' });
 
 Order.hasOne(Payment, { foreignKey: 'orderId' });
 Payment.belongsTo(Order, { foreignKey: 'orderId' });
