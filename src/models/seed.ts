@@ -5,19 +5,27 @@ import bcrypt from 'bcryptjs';
 
 const seedDatabase = async () => {
   try {
-    // Create admin user
-    const adminExists = await User.findOne({ where: { email: 'admin@tuljaifoods.com' } });
-    if (!adminExists) {
-      const salt = await bcrypt.genSalt(10);
-      const hashedPassword = await bcrypt.hash('admin123', salt);
+    // Create admin users
+    const admins = [
+      { name: 'Admin User', email: 'admin@tuljaifoods.com', password: 'admin123' },
+      { name: 'Sid', email: 'sid@gmail.com', password: 'Sid@123' },
+      { name: 'Admin', email: 'admin@tuljaifoods.in', password: 'admin@123' },
+    ];
 
-      await User.create({
-        name: 'Admin User',
-        email: 'admin@tuljaifoods.com',
-        password: hashedPassword,
-        role: UserRole.ADMIN,
-      });
-      console.log('Admin user created');
+    for (const admin of admins) {
+      const adminExists = await User.findOne({ where: { email: admin.email } });
+      if (!adminExists) {
+        const salt = await bcrypt.genSalt(10);
+        const hashedPassword = await bcrypt.hash(admin.password, salt);
+
+        await User.create({
+          name: admin.name,
+          email: admin.email,
+          password: hashedPassword,
+          role: UserRole.ADMIN,
+        });
+        console.log(`Admin user ${admin.name} created`);
+      }
     }
 
     // Create sample products

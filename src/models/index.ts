@@ -6,6 +6,9 @@ import OrderItem from './orderItem.model';
 import Payment from './payment.model';
 import Review from './review.model';
 import Discount from './discount.model';
+import Carrier from './carrier.model';
+import Shipment from './shipment.model';
+import Tracking from './tracking.model';
 
 // Associations
 User.hasMany(Order, { foreignKey: 'userId' });
@@ -28,6 +31,15 @@ Review.belongsTo(Product, { foreignKey: 'productId' });
 
 Order.hasMany(Review, { foreignKey: 'orderId' });
 Review.belongsTo(Order, { foreignKey: 'orderId' });
+
+Order.hasOne(Shipment, { foreignKey: 'orderId' });
+Shipment.belongsTo(Order, { foreignKey: 'orderId' });
+
+Carrier.hasMany(Shipment, { foreignKey: 'carrierId' });
+Shipment.belongsTo(Carrier, { foreignKey: 'carrierId' });
+
+Shipment.hasMany(Tracking, { foreignKey: 'shipmentId' });
+Tracking.belongsTo(Shipment, { foreignKey: 'shipmentId' });
 
 // Sync database
 const syncDatabase = async () => {
