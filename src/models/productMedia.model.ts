@@ -1,4 +1,4 @@
-import { Model, DataTypes, Optional } from 'sequelize';
+import { Model, DataTypes } from 'sequelize';
 import sequelize from '../config/db.config';
 import Product from './product.model';
 
@@ -7,16 +7,7 @@ export enum MediaType {
   VIDEO = 'video',
 }
 
-interface ProductMediaAttributes {
-  id: number;
-  productId: number;
-  url: string;
-  type: MediaType;
-}
-
-interface ProductMediaCreationAttributes extends Optional<ProductMediaAttributes, 'id'> {}
-
-class ProductMedia extends Model<ProductMediaAttributes, ProductMediaCreationAttributes> implements ProductMediaAttributes {
+class ProductMedia extends Model {
   public id!: number;
   public productId!: number;
   public url!: string;
@@ -49,7 +40,7 @@ ProductMedia.init(
   },
   {
     sequelize,
-    tableName: 'product_media',
+    modelName: 'ProductMedia',
     timestamps: true,
   }
 );

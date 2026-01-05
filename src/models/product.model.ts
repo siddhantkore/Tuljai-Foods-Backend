@@ -1,18 +1,20 @@
 import { DataTypes, Model } from 'sequelize';
 import sequelize from '../config/db.config';
-import { ProductCategory } from './enums/productCategory.enum';
+import ProductMedia from './productMedia.model';
+import Category from './category.model';
 
 class Product extends Model {
   public id!: number;
   public name!: string;
   public description!: string;
   public price!: number;
-  public category!: ProductCategory;
-    public stock!: number;
+  public categoryId!: number;
+  public stock!: number;
   public soldQuantity!: number;
   public averageRating!: number;
   public reviewCount!: number;
   public isActive!: boolean;
+  public media?: ProductMedia[];
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
   public readonly deletedAt!: Date | null;
@@ -37,9 +39,13 @@ Product.init(
       type: DataTypes.DECIMAL(10, 2),
       allowNull: false,
     },
-    category: {
-      type: DataTypes.ENUM(...Object.values(ProductCategory)),
+    categoryId: {
+      type: DataTypes.INTEGER,
       allowNull: false,
+      references: {
+        model: 'categories',
+        key: 'id',
+      },
     },
     stock: {
       type: DataTypes.INTEGER,

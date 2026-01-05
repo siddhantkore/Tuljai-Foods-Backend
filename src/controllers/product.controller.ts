@@ -1,6 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import { Op } from 'sequelize';
 import Product from '../models/product.model';
+import ProductMedia, { MediaType } from '../models/productMedia.model';
+import { deleteFromCloudinary } from '../utils/cloudinary.utils';
 import AppError from '../utils/AppError.utils';
 
 // @desc    Get all products
@@ -28,6 +30,7 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
     const offset = (Number(page) - 1) * Number(limit);
 
     const products = await Product.findAndCountAll({
+      include: [{ model: ProductMedia, as: 'media' }],
       where,
       order,
       limit: Number(limit),
@@ -53,7 +56,9 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
 // @access  Public
 export const getProduct = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const product = await Product.findByPk(req.params.id);
+    const product = await Product.findByPk(req.params.id, {
+      include: [{ model: ProductMedia, as: 'media' }]
+    });
     if (!product || !product.isActive) {
       return next(new AppError('Product not found', 404));
     }
@@ -73,6 +78,17 @@ export const getProduct = async (req: Request, res: Response, next: NextFunction
 export const createProduct = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const product = await Product.create(req.body);
+
+    const files = req.files as Express.Multer.File[];
+    if (files && files.length > 0) {
+      const mediaFiles = files.map(file => ({
+        productId: product.id,
+        url: file.path,
+        type: file.mimetype.startsWith('video') ? MediaType.VIDEO : MediaType.IMAGE,
+      }));
+      await ProductMedia.bulkCreate(mediaFiles);
+    }
+
     res.status(201).json({
       success: true,
       data: product,
@@ -93,6 +109,35 @@ export const updateProduct = async (req: Request, res: Response, next: NextFunct
     }
 
     await product.update(req.body);
+
+    const { mediaToDelete } = req.body;
+
+    if (mediaToDelete) {
+      const mediaIds = JSON.parse(mediaToDelete);
+      if (Array.isArray(mediaIds) && mediaIds.length > 0) {
+        const mediaToDeleteInstances = await ProductMedia.findAll({ where: { id: mediaIds } });
+
+        for (const media of mediaToDeleteInstances) {
+          const publicId = media.url.split('/').pop()?.split('.')[0];
+          if (publicId) {
+            await deleteFromCloudinary(publicId);
+          }
+        }
+
+        await ProductMedia.destroy({ where: { id: mediaIds } });
+      }
+    }
+
+    const files = req.files as Express.Multer.File[];
+    if (files && files.length > 0) {
+      const mediaFiles = files.map(file => ({
+        productId: product.id,
+        url: file.path,
+        type: file.mimetype.startsWith('video') ? MediaType.VIDEO : MediaType.IMAGE,
+      }));
+      await ProductMedia.bulkCreate(mediaFiles);
+    }
+
     res.json({
       success: true,
       data: product,
@@ -107,12 +152,25 @@ export const updateProduct = async (req: Request, res: Response, next: NextFunct
 // @access  Admin
 export const deleteProduct = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const product = await Product.findByPk(req.params.id);
+    const product = await Product.findByPk(req.params.id, {
+      include: [{ model: ProductMedia, as: 'media' }],
+    });
+
     if (!product) {
       return next(new AppError('Product not found', 404));
     }
 
+    if (product.media && product.media.length > 0) {
+      for (const media of product.media) {
+        const publicId = media.url.split('/').pop()?.split('.')[0];
+        if (publicId) {
+          await deleteFromCloudinary(publicId);
+        }
+      }
+    }
+
     await product.destroy();
+
     res.json({
       success: true,
       data: {},

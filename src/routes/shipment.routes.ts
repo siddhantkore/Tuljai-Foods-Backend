@@ -1,7 +1,7 @@
 import express from 'express';
 import { protect, authorize } from '../middlewares/auth.middleware';
 import { UserRole } from '../models/user.model';
-import { createShipment, updateShipmentStatus, trackShipment } from '../controllers/shipment.controller';
+import { getShipments, createShipment, updateShipmentStatus, trackShipment } from '../controllers/shipment.controller';
 
 const router = express.Router();
 
@@ -9,6 +9,7 @@ const router = express.Router();
 router.use(protect, authorize(UserRole.ADMIN));
 
 router.route('/')
+  .get(getShipments)
   .post(createShipment);
 
 router.route('/:id')

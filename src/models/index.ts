@@ -10,6 +10,7 @@ import Carrier from './carrier.model';
 import Shipment from './shipment.model';
 import Tracking from './tracking.model';
 import ProductMedia from './productMedia.model';
+import Category from './category.model';
 
 // Associations
 User.hasMany(Order, { foreignKey: 'userId' });
@@ -21,8 +22,17 @@ OrderItem.belongsTo(Order, { foreignKey: 'orderId' });
 Product.hasMany(OrderItem, { foreignKey: 'productId' });
 OrderItem.belongsTo(Product, { foreignKey: 'productId' });
 
-Product.hasMany(ProductMedia, { foreignKey: 'productId', as: 'media' });
+Product.hasMany(ProductMedia, { foreignKey: 'productId', as: 'media', onDelete: 'CASCADE' });
 ProductMedia.belongsTo(Product, { foreignKey: 'productId' });
+
+Category.hasMany(Product, { foreignKey: 'categoryId' });
+Product.belongsTo(Category, { as: 'category', foreignKey: 'categoryId' });
+
+Category.hasMany(Category, { as: 'children', foreignKey: 'parentId', onDelete: 'CASCADE' });
+Category.belongsTo(Category, { as: 'parent', foreignKey: 'parentId' });
+
+Category.hasMany(Discount, { foreignKey: 'categoryId' });
+Discount.belongsTo(Category, { as: 'category', foreignKey: 'categoryId' });
 
 Order.hasOne(Payment, { foreignKey: 'orderId' });
 Payment.belongsTo(Order, { foreignKey: 'orderId' });

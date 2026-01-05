@@ -1,17 +1,7 @@
-import { Model, DataTypes, Optional } from 'sequelize';
+import { Model, DataTypes } from 'sequelize';
 import sequelize from '../config/db.config';
 
-interface CarrierAttributes {
-  id: number;
-  name: string;
-  contactEmail: string;
-  contactPhone: string;
-  trackingUrl: string;
-}
-
-interface CarrierCreationAttributes extends Optional<CarrierAttributes, 'id'> {}
-
-class Carrier extends Model<CarrierAttributes, CarrierCreationAttributes> implements CarrierAttributes {
+class Carrier extends Model {
   public id!: number;
   public name!: string;
   public contactEmail!: string;
@@ -45,7 +35,7 @@ Carrier.init(
   },
   {
     sequelize,
-    tableName: 'carriers',
+    modelName: 'Carrier',
     timestamps: true,
   }
 );

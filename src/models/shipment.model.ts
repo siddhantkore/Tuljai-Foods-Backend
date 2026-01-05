@@ -1,19 +1,9 @@
-import { Model, DataTypes, Optional } from 'sequelize';
+import { Model, DataTypes } from 'sequelize';
 import sequelize from '../config/db.config';
 import Order from './order.model';
 import Carrier from './carrier.model';
 
-interface ShipmentAttributes {
-  id: number;
-  orderId: number;
-  carrierId: number;
-  trackingNumber: string;
-  status: 'PENDING' | 'IN_TRANSIT' | 'DELIVERED' | 'CANCELLED';
-}
-
-interface ShipmentCreationAttributes extends Optional<ShipmentAttributes, 'id'> {}
-
-class Shipment extends Model<ShipmentAttributes, ShipmentCreationAttributes> implements ShipmentAttributes {
+class Shipment extends Model {
   public id!: number;
   public orderId!: number;
   public carrierId!: number;
@@ -57,7 +47,7 @@ Shipment.init(
   },
   {
     sequelize,
-    tableName: 'shipments',
+    modelName: 'Shipment',
     timestamps: true,
   }
 );

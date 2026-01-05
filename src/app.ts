@@ -10,6 +10,11 @@ import reviewRoutes from './routes/review.routes';
 import adminRoutes from './routes/admin.routes';
 import carrierRoutes from './routes/carrier.routes';
 import shipmentRoutes from './routes/shipment.routes';
+import categoryRoutes from './routes/category.routes';
+import discountRoutes from './routes/discount.routes';
+import analyticsRoutes from './routes/analytics.routes';
+import paymentRoutes from './routes/payment.routes';
+import settingRoutes from './routes/setting.routes';
 import errorHandler from './utils/errorHandler.utils';
 
 dotenv.config();
@@ -39,6 +44,11 @@ app.use('/api/reviews', reviewRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/carriers', carrierRoutes);
 app.use('/api/shipments', shipmentRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/discounts', discountRoutes);
+app.use('/api/analytics', analyticsRoutes);
+app.use('/api/payments', paymentRoutes);
+app.use('/api/settings', settingRoutes);
 
 // Health check
 app.get('/health', (req, res) => {

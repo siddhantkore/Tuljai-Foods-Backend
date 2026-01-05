@@ -1,6 +1,6 @@
 import { DataTypes, Model } from 'sequelize';
 import sequelize from '../config/db.config';
-import { ProductCategory } from './enums/productCategory.enum';
+import Category from './category.model';
 
 export enum DiscountType {
   PERCENTAGE = 'PERCENTAGE',
@@ -12,7 +12,7 @@ class Discount extends Model {
   public name!: string;
   public type!: DiscountType;
   public value!: number;
-  public category!: ProductCategory | null;
+  public categoryId!: number | null;
   public minCartValue!: number | null;
   public startDate!: Date;
   public endDate!: Date;
@@ -40,9 +40,13 @@ Discount.init(
       type: DataTypes.DECIMAL(10, 2),
       allowNull: false,
     },
-    category: {
-      type: DataTypes.ENUM(...Object.values(ProductCategory)),
+    categoryId: {
+      type: DataTypes.INTEGER,
       allowNull: true,
+      references: {
+        model: 'categories',
+        key: 'id',
+      },
     },
     minCartValue: {
       type: DataTypes.DECIMAL(10, 2),

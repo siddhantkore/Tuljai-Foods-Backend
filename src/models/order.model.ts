@@ -2,6 +2,12 @@ import { DataTypes, Model } from 'sequelize';
 import sequelize from '../config/db.config';
 import { OrderState } from './enums/orderStates.enum';
 
+export enum ApprovalStatus {
+  PENDING = 'PENDING',
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+}
+
 class Order extends Model {
   public id!: number;
   public userId!: number;
@@ -10,6 +16,9 @@ class Order extends Model {
   public orderDate!: Date;
   public deliveryDate!: Date | null;
   public address!: string;
+  public isFestivalOrder!: boolean;
+  public occasion!: string | null;
+  public approvalStatus!: ApprovalStatus | null;
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
 }
@@ -50,6 +59,19 @@ Order.init(
     address: {
       type: DataTypes.TEXT,
       allowNull: false,
+    },
+    isFestivalOrder: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
+    },
+    occasion: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    approvalStatus: {
+      type: DataTypes.ENUM(...Object.values(ApprovalStatus)),
+      allowNull: true,
     },
   },
   {

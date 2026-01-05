@@ -1,18 +1,8 @@
-import { Model, DataTypes, Optional } from 'sequelize';
+import { Model, DataTypes } from 'sequelize';
 import sequelize from '../config/db.config';
 import Shipment from './shipment.model';
 
-interface TrackingAttributes {
-  id: number;
-  shipmentId: number;
-  status: string;
-  location: string;
-  timestamp: Date;
-}
-
-interface TrackingCreationAttributes extends Optional<TrackingAttributes, 'id'> {}
-
-class Tracking extends Model<TrackingAttributes, TrackingCreationAttributes> implements TrackingAttributes {
+class Tracking extends Model {
   public id!: number;
   public shipmentId!: number;
   public status!: string;
@@ -50,7 +40,7 @@ Tracking.init(
   },
   {
     sequelize,
-    tableName: 'tracking',
+    modelName: 'Tracking',
     timestamps: false,
   }
 );
