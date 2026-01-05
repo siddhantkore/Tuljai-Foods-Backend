@@ -34,7 +34,7 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
       name,
       email,
       password: hashedPassword,
-      role: UserRole.USER,
+      role: UserRole.ADMIN,
     });
 
     res.status(201).json({

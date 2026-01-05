@@ -15,6 +15,7 @@ import discountRoutes from './routes/discount.routes';
 import analyticsRoutes from './routes/analytics.routes';
 import paymentRoutes from './routes/payment.routes';
 import settingRoutes from './routes/setting.routes';
+import cartRoutes from './routes/cart.routes';
 import errorHandler from './utils/errorHandler.utils';
 
 dotenv.config();
@@ -49,6 +50,7 @@ app.use('/api/discounts', discountRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/settings', settingRoutes);
+app.use('/api/cart', cartRoutes);
 
 // Health check
 app.get('/health', (req, res) => {

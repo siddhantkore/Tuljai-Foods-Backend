@@ -44,7 +44,7 @@ Discount.init(
       type: DataTypes.INTEGER,
       allowNull: true,
       references: {
-        model: 'categories',
+        model: 'Categories',
         key: 'id',
       },
     },
