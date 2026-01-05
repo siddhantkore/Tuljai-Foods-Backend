@@ -1,4 +1,4 @@
-import express from 'express';
+import * as express from 'express';
 import { protect, authorize } from '../middlewares/auth.middleware';
 import { UserRole } from '../models/user.model';
 import { getSalesAnalytics } from '../controllers/analytics.controller';

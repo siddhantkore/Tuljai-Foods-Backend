@@ -33,13 +33,19 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
       order,
       limit: Number(limit),
       offset,
-      include: [{ model: ProductMedia, as: 'media' }],
+      include: [{ model: ProductMedia, as: 'media' }, { association: 'category' }],
       distinct: true,
+    });
+
+    const mapped = products.rows.map((p: any) => {
+      const plain = p.toJSON();
+      plain.category = p.category?.name || null;
+      return plain;
     });
 
     res.json({
       success: true,
-      data: products.rows,
+      data: mapped,
       pagination: {
         total: products.count,
         page: Number(page),
