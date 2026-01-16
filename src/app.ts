@@ -22,6 +22,9 @@ dotenv.config();
 
 const app = express();
 
+// Trust proxy - needed for accurate IP identification behind reverse proxies
+app.set('trust proxy', 1);
+
 // Security middleware
 app.use(helmet());
 app.use(cors());
