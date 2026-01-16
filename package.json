@@ -29,6 +29,7 @@
     "nodemailer": "^7.0.12",
     "nodemon": "^3.1.11",
     "sequelize": "^6.37.7",
+    "serverless-http": "^4.0.0",
     "sqlite3": "^5.1.7"
   },
   "devDependencies": {
