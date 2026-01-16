@@ -1,4 +1,5 @@
 import { Sequelize } from 'sequelize';
+import mysql2 from 'mysql2';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -12,7 +13,11 @@ const useMySQL = useConnUrl || Boolean(process.env.DB_HOST && process.env.DB_NAM
 
 const sequelize = useMySQL
   ? (useConnUrl
-      ? new Sequelize(process.env.CONN_URL as string, { dialect: 'mysql', logging })
+      ? new Sequelize(process.env.CONN_URL as string, {
+          dialect: 'mysql',
+          dialectModule: mysql2,
+          logging,
+        })
       : new Sequelize(
           process.env.DB_NAME as string,
           process.env.DB_USER || 'root',
@@ -20,6 +25,7 @@ const sequelize = useMySQL
           {
             host: process.env.DB_HOST as string,
             dialect: 'mysql',
+            dialectModule: mysql2,
             logging,
           }
         ))
